@@ -1,0 +1,32 @@
+<aside class="sidebar">
+  <% if (user && user.role === 'admin') { %>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Menu Admin</span>
+      <a href="/admin/dashboard" class="sidebar-link <%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+      <a href="/admin/histori" class="sidebar-link <%= typeof activePage !== 'undefined' && activePage === 'histori' ? 'active' : '' %>">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Histori
+      </a>
+    </div>
+  <% } else if (user && user.role === 'siswa') { %>
+    <div class="sidebar-section">
+      <span class="sidebar-label">Menu Siswa</span>
+      <a href="/siswa/dashboard" class="sidebar-link <%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+    </div>
+  <% } %>
+</aside>

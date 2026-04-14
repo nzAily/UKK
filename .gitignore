@@ -1,0 +1,7 @@
+node_modules/
+database/pengaduan.db
+database/pengaduan.db-journal
+database/pengaduan.db-wal
+database/pengaduan.db-shm
+.DS_Store
+.env

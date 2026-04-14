@@ -1,0 +1,60 @@
+<%- include('../partials/header', { title, user }) %>
+
+<div class="app-layout">
+  <%- include('../partials/sidebar', { user, activePage: 'histori' }) %>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Histori Aspirasi</h1>
+        <p class="page-sub">Aspirasi yang telah selesai ditangani</p>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <% if (histori.length === 0) { %>
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <p>Belum ada aspirasi yang selesai.</p>
+        </div>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Kategori</th>
+                <th>Lokasi</th>
+                <th>Tgl Lapor</th>
+                <th>Tgl Selesai</th>
+                <th>Umpan Balik</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% histori.forEach((item, i) => { %>
+                <tr>
+                  <td><%= i + 1 %></td>
+                  <td><strong><%= item.nama %></strong></td>
+                  <td><%= item.kelas %></td>
+                  <td><span class="tag"><%= item.nama_kategori %></span></td>
+                  <td><%= item.lokasi %></td>
+                  <td><%= new Date(item.tanggal).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) %></td>
+                  <td><%= item.tanggal_update ? new Date(item.tanggal_update).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' %></td>
+                  <td><%= item.umpan_balik || '-' %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

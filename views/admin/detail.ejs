@@ -1,0 +1,119 @@
+<%- include('../partials/header', { title, user }) %>
+
+<div class="app-layout">
+  <%- include('../partials/sidebar', { user, activePage: 'dashboard' }) %>
+
+  <main class="main-content">
+    <div class="page-header">
+      <a href="/admin/dashboard" class="btn-back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Kembali
+      </a>
+      <div>
+        <h1 class="page-title">Detail Aspirasi #<%= aspirasi.id_aspirasi %></h1>
+        <p class="page-sub">Kelola status dan umpan balik aspirasi siswa</p>
+      </div>
+    </div>
+
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-error"><%= error[0] %></div>
+    <% } %>
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success"><%= success[0] %></div>
+    <% } %>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h3 class="card-title">Informasi Aspirasi</h3>
+        <div class="detail-list">
+          <div class="detail-row">
+            <span class="detail-key">NIS Siswa</span>
+            <span class="detail-val"><code><%= aspirasi.nis %></code></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Nama</span>
+            <span class="detail-val"><%= aspirasi.nama %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Kelas</span>
+            <span class="detail-val"><%= aspirasi.kelas %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Kategori</span>
+            <span class="detail-val"><span class="tag"><%= aspirasi.nama_kategori %></span></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Lokasi</span>
+            <span class="detail-val"><%= aspirasi.lokasi %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Tanggal Laporan</span>
+            <span class="detail-val"><%= new Date(aspirasi.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }) %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Status Saat Ini</span>
+            <span class="detail-val"><span class="badge badge-<%= aspirasi.status.toLowerCase().replace(' ', '') %>"><%= aspirasi.status %></span></span>
+          </div>
+        </div>
+
+        <div class="keterangan-box">
+          <h4>Keterangan / Uraian</h4>
+          <p><%= aspirasi.ket %></p>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3 class="card-title">Beri Umpan Balik</h3>
+        <form action="/admin/aspirasi/<%= aspirasi.id_aspirasi %>" method="POST" class="feedback-form">
+          <div class="form-group">
+            <label>Status Penyelesaian</label>
+            <div class="status-options">
+              <label class="status-option <%= aspirasi.status === 'Menunggu' ? 'selected' : '' %>" id="opt-menunggu">
+                <input type="radio" name="status" value="Menunggu" <%= aspirasi.status === 'Menunggu' ? 'checked' : '' %>>
+                <span class="status-dot dot-menunggu"></span>
+                Menunggu
+              </label>
+              <label class="status-option <%= aspirasi.status === 'Proses' ? 'selected' : '' %>" id="opt-proses">
+                <input type="radio" name="status" value="Proses" <%= aspirasi.status === 'Proses' ? 'checked' : '' %>>
+                <span class="status-dot dot-proses"></span>
+                Proses
+              </label>
+              <label class="status-option <%= aspirasi.status === 'Selesai' ? 'selected' : '' %>" id="opt-selesai">
+                <input type="radio" name="status" value="Selesai" <%= aspirasi.status === 'Selesai' ? 'checked' : '' %>>
+                <span class="status-dot dot-selesai"></span>
+                Selesai
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Umpan Balik / Tanggapan</label>
+            <textarea name="umpan_balik" class="form-textarea" rows="5" placeholder="Tulis tanggapan atau informasi progres perbaikan..."><%= aspirasi.umpan_balik || '' %></textarea>
+          </div>
+
+          <% if (aspirasi.tanggal_update) { %>
+            <p class="last-update">
+              Terakhir diperbarui: <%= new Date(aspirasi.tanggal_update).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) %>
+            </p>
+          <% } %>
+
+          <button type="submit" class="btn-primary btn-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            Simpan Umpan Balik
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

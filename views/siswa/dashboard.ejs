@@ -1,0 +1,103 @@
+<%- include('../partials/header', { title, user }) %>
+
+<div class="app-layout">
+  <%- include('../partials/sidebar', { user, activePage: 'dashboard' }) %>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Halo, <%= user.nama %> 👋</h1>
+        <p class="page-sub">Kelas <%= user.kelas %> &mdash; NIS: <%= user.nis %></p>
+      </div>
+    </div>
+
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-error"><%= error[0] %></div>
+    <% } %>
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success"><%= success[0] %></div>
+    <% } %>
+
+    <div class="two-col">
+      <div class="detail-card">
+        <h3 class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Kirim Aspirasi Baru
+        </h3>
+
+        <form action="/siswa/aspirasi" method="POST" class="feedback-form">
+          <div class="form-group">
+            <label>Kategori Sarana</label>
+            <select name="id_kategori" class="form-input" required>
+              <option value="">Pilih kategori...</option>
+              <% kategori.forEach(k => { %>
+                <option value="<%= k.id_kategori %>"><%= k.nama_kategori %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Lokasi / Tempat</label>
+            <input type="text" name="lokasi" class="form-input" placeholder="Contoh: Ruang Kelas XII RPL 1, Toilet Belakang..." required>
+          </div>
+
+          <div class="form-group">
+            <label>Keterangan / Uraian Masalah</label>
+            <textarea name="ket" class="form-textarea" rows="4" placeholder="Jelaskan masalah secara detail..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Kirim Aspirasi
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <div class="detail-card">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            Riwayat Aspirasi Saya
+          </h3>
+
+          <% if (histori.length === 0) { %>
+            <div class="empty-state small">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <p>Belum ada aspirasi yang dikirim.</p>
+            </div>
+          <% } else { %>
+            <div class="aspirasi-list">
+              <% histori.forEach(item => { %>
+                <a href="/siswa/aspirasi/<%= item.id_aspirasi %>" class="aspirasi-item">
+                  <div class="aspirasi-item-header">
+                    <span class="tag"><%= item.nama_kategori %></span>
+                    <span class="badge badge-<%= item.status.toLowerCase().replace(' ', '') %>"><%= item.status %></span>
+                  </div>
+                  <p class="aspirasi-lokasi"><%= item.lokasi %></p>
+                  <p class="aspirasi-ket"><%= item.ket.length > 80 ? item.ket.substring(0, 80) + '...' : item.ket %></p>
+                  <span class="aspirasi-date">
+                    <%= new Date(item.tanggal).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }) %>
+                  </span>
+                </a>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

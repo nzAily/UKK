@@ -1,0 +1,102 @@
+<%- include('../partials/header', { title, user }) %>
+
+<div class="app-layout">
+  <%- include('../partials/sidebar', { user, activePage: 'dashboard' }) %>
+
+  <main class="main-content">
+    <div class="page-header">
+      <a href="/siswa/dashboard" class="btn-back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Kembali
+      </a>
+      <div>
+        <h1 class="page-title">Detail Aspirasi #<%= aspirasi.id_aspirasi %></h1>
+        <p class="page-sub">Status dan tanggapan dari admin</p>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h3 class="card-title">Isi Aspirasi</h3>
+        <div class="detail-list">
+          <div class="detail-row">
+            <span class="detail-key">Kategori</span>
+            <span class="detail-val"><span class="tag"><%= aspirasi.nama_kategori %></span></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Lokasi</span>
+            <span class="detail-val"><%= aspirasi.lokasi %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Tanggal Kirim</span>
+            <span class="detail-val"><%= new Date(aspirasi.tanggal).toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' }) %></span>
+          </div>
+        </div>
+        <div class="keterangan-box">
+          <h4>Keterangan</h4>
+          <p><%= aspirasi.ket %></p>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3 class="card-title">Status Penanganan</h3>
+
+        <div class="progress-track">
+          <div class="progress-step <%= aspirasi.status === 'Menunggu' || aspirasi.status === 'Proses' || aspirasi.status === 'Selesai' ? 'done' : '' %>">
+            <div class="progress-dot"></div>
+            <div class="progress-info">
+              <strong>Laporan Dikirim</strong>
+              <span><%= new Date(aspirasi.tanggal).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) %></span>
+            </div>
+          </div>
+          <div class="progress-line <%= aspirasi.status === 'Proses' || aspirasi.status === 'Selesai' ? 'done' : '' %>"></div>
+          <div class="progress-step <%= aspirasi.status === 'Proses' || aspirasi.status === 'Selesai' ? 'done' : '' %>">
+            <div class="progress-dot"></div>
+            <div class="progress-info">
+              <strong>Sedang Diproses</strong>
+              <span><%= aspirasi.status === 'Proses' || aspirasi.status === 'Selesai' ? 'Dalam penanganan' : 'Menunggu...' %></span>
+            </div>
+          </div>
+          <div class="progress-line <%= aspirasi.status === 'Selesai' ? 'done' : '' %>"></div>
+          <div class="progress-step <%= aspirasi.status === 'Selesai' ? 'done' : '' %>">
+            <div class="progress-dot"></div>
+            <div class="progress-info">
+              <strong>Selesai</strong>
+              <span><%= aspirasi.status === 'Selesai' && aspirasi.tanggal_update ? new Date(aspirasi.tanggal_update).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-' %></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-banner status-<%= aspirasi.status.toLowerCase().replace(' ', '') %>">
+          <span class="badge badge-<%= aspirasi.status.toLowerCase().replace(' ', '') %>"><%= aspirasi.status %></span>
+          <strong>Status Saat Ini</strong>
+        </div>
+
+        <% if (aspirasi.umpan_balik) { %>
+          <div class="feedback-box">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              Tanggapan dari Admin
+            </h4>
+            <p><%= aspirasi.umpan_balik %></p>
+            <% if (aspirasi.tanggal_update) { %>
+              <span class="feedback-date"><%= new Date(aspirasi.tanggal_update).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) %></span>
+            <% } %>
+          </div>
+        <% } else { %>
+          <div class="empty-state small">
+            <p>Belum ada tanggapan dari admin.</p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
