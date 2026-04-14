@@ -42,7 +42,7 @@ Untuk mereplikasi dan menjalankan *project* ini secara lokal di PC kamu:
 1. **Pastikan sudah ter-install:** [Node.js](https://nodejs.org/en/) versi 18 ke atas.
 2. **Download / Clone repo ini** dan masuk ke direktori folder:
    ```bash
-   cd app
+   cd UKK-main
    ```
 3. **Mulai install seluruh pustaka dependencies (library):**
    ```bash
